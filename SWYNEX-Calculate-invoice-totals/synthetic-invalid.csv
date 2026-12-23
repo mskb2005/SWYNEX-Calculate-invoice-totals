@@ -1,0 +1,7 @@
+item_id,name,quantity,unit_price,stock
+SYN-0001,Syn Good,2,150,5
+SYN-0002,Syn Blank,3,,10
+SYN-0003,Syn NegQty,-2,200,8
+SYN-0004,Syn Decimal,1,99.50,4
+SYN-0005,Syn ZeroQty,0,100,4
+SYN-0006,Syn Text,1,100,abc

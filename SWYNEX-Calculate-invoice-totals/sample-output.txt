@@ -1,0 +1,122 @@
+### T01: Normal supplied input (practice-data.csv)
+Command: ./invoice_cli practice-data.csv
+Exit code: 0
+--- STDOUT ---
+=============================================================================
+INVENTORY BILLING CLI - INVOICE TOTALS REPORT (INTEGER CENTS)
+Input file: practice-data.csv
+Note: unit_price is treated as integer cents (100 cents = 1.00 unit).
+      No currency symbol is assumed because data-dictionary.csv omits it.
+=============================================================================
+
+ITEM_ID    | NAME         |  QTY | UNIT_CENTS | STOCK | LINE_CENTS | STATUS    
+-----------+--------------+------+------------+-------+------------+-----------
+ITEM-0001  | Sample B     |    6 |        105 |    24 |        630 | OK        
+ITEM-0002  | Sample C     |    6 |        122 |     3 |        732 | OVER_STOCK
+ITEM-0003  | Sample A     |    1 |        105 |    15 |        105 | OK        
+ITEM-0004  | Sample B     |   11 |        147 |     9 |       1617 | OVER_STOCK
+ITEM-0005  | Sample B     |    2 |        128 |    25 |        256 | OK        
+ITEM-0006  | Sample A     |    3 |         77 |    23 |        231 | OK        
+ITEM-0007  | Sample C     |    4 |        455 |    10 |       1820 | OK        
+ITEM-0008  | Sample B     |   12 |        497 |    22 |       5964 | OK        
+ITEM-0009  | Sample A     |    1 |        387 |     5 |        387 | OK        
+ITEM-0010  | Sample C     |    6 |        175 |    28 |       1050 | OK        
+ITEM-0011  | Sample B     |   10 |        351 |     9 |       3510 | OVER_STOCK
+ITEM-0012  | Sample C     |    6 |        263 |     4 |       1578 | OVER_STOCK
+ITEM-0013  | Sample C     |    6 |         76 |    27 |        456 | OK        
+ITEM-0014  | Sample A     |    9 |        220 |    16 |       1980 | OK        
+ITEM-0015  | Sample B     |    8 |        416 |    29 |       3328 | OK        
+ITEM-0016  | Sample A     |    1 |        265 |     0 |        265 | OVER_STOCK
+ITEM-0017  | Sample C     |    4 |        266 |    21 |       1064 | OK        
+ITEM-0018  | Sample C     |    6 |        298 |     6 |       1788 | OK        
+ITEM-0019  | Sample A     |    9 |        431 |     2 |       3879 | OVER_STOCK
+ITEM-0020  | Sample B     |   12 |        314 |     7 |       3768 | OVER_STOCK
+ITEM-0021  | Sample A     |    1 |         74 |    25 |         74 | OK        
+ITEM-0022  | Sample C     |    2 |        104 |    24 |        208 | OK        
+ITEM-0023  | Sample A     |    4 |        117 |    17 |        468 | OK        
+ITEM-0024  | Sample C     |   12 |        296 |    23 |       3552 | OK        
+
+-----------------------------------------------------------------------------
+SUMMARY
+  Data rows read        : 24
+  Billable rows (OK)    : 17 (units: 87)
+  Over-stock rows       : 7 (quantity > stock, held back from billing)
+  Rejected rows (error) : 0
+  Billable subtotal     : 23361 cents (233.61 units)
+  Held-back (over-stock): 15349 cents (153.49 units)
+  Raw all-valid total   : 38710 cents (387.10 units, units qty: 142)
+-----------------------------------------------------------------------------
+NOTE: 7 row(s) exceeded available stock and were excluded from the
+      billable subtotal. Review those rows before finalizing an invoice.
+
+### T02: Missing or empty input (synthetic-empty.csv)
+Command: ./invoice_cli synthetic-empty.csv
+Exit code: 1
+--- STDERR ---
+ERROR: Input file 'synthetic-empty.csv' has a header but 0 data rows.
+
+### T03: Missing file path (does-not-exist.csv)
+Command: ./invoice_cli does-not-exist.csv
+Exit code: 1
+--- STDERR ---
+ERROR: Cannot open input file 'does-not-exist.csv': No such file or directory
+
+### T04: Constraint violations (synthetic-invalid.csv)
+Command: ./invoice_cli synthetic-invalid.csv
+Exit code: 2
+--- STDOUT ---
+=============================================================================
+INVENTORY BILLING CLI - INVOICE TOTALS REPORT (INTEGER CENTS)
+Input file: synthetic-invalid.csv
+Note: unit_price is treated as integer cents (100 cents = 1.00 unit).
+      No currency symbol is assumed because data-dictionary.csv omits it.
+=============================================================================
+
+ITEM_ID    | NAME         |  QTY | UNIT_CENTS | STOCK | LINE_CENTS | STATUS    
+-----------+--------------+------+------------+-------+------------+-----------
+SYN-0001   | Syn Good     |    2 |        150 |     5 |        300 | OK        
+
+-----------------------------------------------------------------------------
+SUMMARY
+  Data rows read        : 6
+  Billable rows (OK)    : 1 (units: 2)
+  Over-stock rows       : 0 (quantity > stock, held back from billing)
+  Rejected rows (error) : 5
+  Billable subtotal     : 300 cents (3.00 units)
+  Held-back (over-stock): 0 cents (0.00 units)
+  Raw all-valid total   : 300 cents (3.00 units, units qty: 2)
+-----------------------------------------------------------------------------
+--- STDERR ---
+ROW ERROR [line 3] (SYN-0002): invalid unit_price '' (missing numeric value).
+ROW ERROR [line 4] (SYN-0003): invalid quantity '-2' (negative value is not allowed).
+ROW ERROR [line 5] (SYN-0004): invalid unit_price '99.50' (not a pure integer (decimals or letters rejected)).
+ROW ERROR [line 6] (SYN-0005): invalid quantity '0' (value must be greater than zero).
+ROW ERROR [line 7] (SYN-0006): invalid stock 'abc' (not a pure integer (decimals or letters rejected)).
+FAILED: 5 row(s) were rejected due to missing or invalid fields.
+
+### T05: All-clean synthetic normal case (synthetic-normal.csv)
+Command: ./invoice_cli synthetic-normal.csv
+Exit code: 0
+--- STDOUT ---
+=============================================================================
+INVENTORY BILLING CLI - INVOICE TOTALS REPORT (INTEGER CENTS)
+Input file: synthetic-normal.csv
+Note: unit_price is treated as integer cents (100 cents = 1.00 unit).
+      No currency symbol is assumed because data-dictionary.csv omits it.
+=============================================================================
+
+ITEM_ID    | NAME         |  QTY | UNIT_CENTS | STOCK | LINE_CENTS | STATUS    
+-----------+--------------+------+------------+-------+------------+-----------
+SYN-1001   | Syn Pen      |    3 |        125 |    10 |        375 | OK        
+SYN-1002   | Syn Book     |    2 |        450 |     5 |        900 | OK        
+
+-----------------------------------------------------------------------------
+SUMMARY
+  Data rows read        : 2
+  Billable rows (OK)    : 2 (units: 5)
+  Over-stock rows       : 0 (quantity > stock, held back from billing)
+  Rejected rows (error) : 0
+  Billable subtotal     : 1275 cents (12.75 units)
+  Held-back (over-stock): 0 cents (0.00 units)
+  Raw all-valid total   : 1275 cents (12.75 units, units qty: 5)
+-----------------------------------------------------------------------------

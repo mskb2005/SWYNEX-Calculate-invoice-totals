@@ -1,0 +1,170 @@
+[
+  {
+    "item_id": "ITEM-0001",
+    "name": "Sample B",
+    "quantity": 6,
+    "unit_price": 105,
+    "stock": 24
+  },
+  {
+    "item_id": "ITEM-0002",
+    "name": "Sample C",
+    "quantity": 6,
+    "unit_price": 122,
+    "stock": 3
+  },
+  {
+    "item_id": "ITEM-0003",
+    "name": "Sample A",
+    "quantity": 1,
+    "unit_price": 105,
+    "stock": 15
+  },
+  {
+    "item_id": "ITEM-0004",
+    "name": "Sample B",
+    "quantity": 11,
+    "unit_price": 147,
+    "stock": 9
+  },
+  {
+    "item_id": "ITEM-0005",
+    "name": "Sample B",
+    "quantity": 2,
+    "unit_price": 128,
+    "stock": 25
+  },
+  {
+    "item_id": "ITEM-0006",
+    "name": "Sample A",
+    "quantity": 3,
+    "unit_price": 77,
+    "stock": 23
+  },
+  {
+    "item_id": "ITEM-0007",
+    "name": "Sample C",
+    "quantity": 4,
+    "unit_price": 455,
+    "stock": 10
+  },
+  {
+    "item_id": "ITEM-0008",
+    "name": "Sample B",
+    "quantity": 12,
+    "unit_price": 497,
+    "stock": 22
+  },
+  {
+    "item_id": "ITEM-0009",
+    "name": "Sample A",
+    "quantity": 1,
+    "unit_price": 387,
+    "stock": 5
+  },
+  {
+    "item_id": "ITEM-0010",
+    "name": "Sample C",
+    "quantity": 6,
+    "unit_price": 175,
+    "stock": 28
+  },
+  {
+    "item_id": "ITEM-0011",
+    "name": "Sample B",
+    "quantity": 10,
+    "unit_price": 351,
+    "stock": 9
+  },
+  {
+    "item_id": "ITEM-0012",
+    "name": "Sample C",
+    "quantity": 6,
+    "unit_price": 263,
+    "stock": 4
+  },
+  {
+    "item_id": "ITEM-0013",
+    "name": "Sample C",
+    "quantity": 6,
+    "unit_price": 76,
+    "stock": 27
+  },
+  {
+    "item_id": "ITEM-0014",
+    "name": "Sample A",
+    "quantity": 9,
+    "unit_price": 220,
+    "stock": 16
+  },
+  {
+    "item_id": "ITEM-0015",
+    "name": "Sample B",
+    "quantity": 8,
+    "unit_price": 416,
+    "stock": 29
+  },
+  {
+    "item_id": "ITEM-0016",
+    "name": "Sample A",
+    "quantity": 1,
+    "unit_price": 265,
+    "stock": 0
+  },
+  {
+    "item_id": "ITEM-0017",
+    "name": "Sample C",
+    "quantity": 4,
+    "unit_price": 266,
+    "stock": 21
+  },
+  {
+    "item_id": "ITEM-0018",
+    "name": "Sample C",
+    "quantity": 6,
+    "unit_price": 298,
+    "stock": 6
+  },
+  {
+    "item_id": "ITEM-0019",
+    "name": "Sample A",
+    "quantity": 9,
+    "unit_price": 431,
+    "stock": 2
+  },
+  {
+    "item_id": "ITEM-0020",
+    "name": "Sample B",
+    "quantity": 12,
+    "unit_price": 314,
+    "stock": 7
+  },
+  {
+    "item_id": "ITEM-0021",
+    "name": "Sample A",
+    "quantity": 1,
+    "unit_price": 74,
+    "stock": 25
+  },
+  {
+    "item_id": "ITEM-0022",
+    "name": "Sample C",
+    "quantity": 2,
+    "unit_price": 104,
+    "stock": 24
+  },
+  {
+    "item_id": "ITEM-0023",
+    "name": "Sample A",
+    "quantity": 4,
+    "unit_price": 117,
+    "stock": 17
+  },
+  {
+    "item_id": "ITEM-0024",
+    "name": "Sample C",
+    "quantity": 12,
+    "unit_price": 296,
+    "stock": 23
+  }
+]

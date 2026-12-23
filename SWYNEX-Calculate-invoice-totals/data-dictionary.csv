@@ -1,0 +1,6 @@
+field,example,meaning_or_unit
+item_id,ITEM-0001,Synthetic identifier; preserve as text
+name,Sample B,Name; fictional practice value
+quantity,6,Quantity; fictional practice value
+unit_price,105,Unit price; fictional practice value
+stock,24,Stock; fictional practice value
